@@ -1,0 +1,7 @@
+{
+  "name": "ZentralApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
