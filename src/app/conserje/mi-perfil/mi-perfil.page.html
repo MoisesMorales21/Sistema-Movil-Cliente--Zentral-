@@ -1,0 +1,177 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- FOTO DE PERFIL -->
+  <ion-card class="perfil-card ion-text-center">
+    <ion-avatar class="avatar-container">
+      <img [src]="userData.fotoPerfil || '/assets/icon/asistencia.png'" alt="Foto de perfil" />
+    </ion-avatar>
+    <h2>{{ userData.nombres }}</h2>
+    <p>{{ userData.correo }}</p>
+    <ion-chip color="success" *ngIf="userData.estado === 'activo'">
+      <ion-label>Activo</ion-label>
+    </ion-chip>
+    <ion-chip color="medium">
+      <ion-label>Último inicio: {{ userData.ultimoLogin | date:'short' }}</ion-label>
+    </ion-chip>
+  </ion-card>
+
+  <!-- DATOS PERSONALES -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Mis Datos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input [(ngModel)]="userData.nombres"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Correo</ion-label>
+        <ion-input [(ngModel)]="userData.correo" readonly></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Condominio / Torre</ion-label>
+        <ion-input [(ngModel)]="userData.centroTrabajo" placeholder="Ej. Torre A / Condominio Los Olivos"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="actualizarPerfil()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Actualizar Datos
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- RESUMEN DE ASISTENCIA -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Resumen del Mes</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+
+          <ion-col class="ion-text-center">
+            <ion-icon name="checkmark-circle-outline" color="success" size="large"></ion-icon>
+            <h2>{{ resumenAsistencia.diasTrabajados || 0 }}</h2>
+            <p>Días Trabajados</p>
+          </ion-col>
+
+          <ion-col class="ion-text-center">
+            <ion-icon name="pause-circle-outline" color="warning" size="large"></ion-icon>
+            <h2>{{ resumenAsistencia.descansos || 0 }}</h2>
+            <p>Descansos</p>
+          </ion-col>
+
+          <ion-col class="ion-text-center">
+            <ion-icon name="time-outline" color="primary" size="large"></ion-icon>
+            <h2>{{ resumenAsistencia.totalHoras || 0 }}</h2>
+            <p>Horas Totales</p>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- HISTORIAL -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Historial de Asistencias</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let a of asistencias">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+
+          <ion-label>
+            <h2>{{ a.tipo | titlecase }}</h2>
+
+            <p>Inicio: {{ a.horaInicio | date:'short' }}</p>
+
+            <p *ngIf="a.horaFin">
+              Fin: {{ a.horaFin | date:'short' }}
+            </p>
+
+            <p *ngIf="a.horasTrabajadas">
+              Horas: {{ a.horasTrabajadas }} hrs
+            </p>
+
+            <p *ngIf="a.observacion">
+              Obs: {{ a.observacion }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SEGURIDAD -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Seguridad</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" color="warning" (click)="cambiarPassword()">
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        Cambiar Contraseña
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- CERRAR SESIÓN -->
+  <ion-card color="light">
+    <ion-card-content>
+      <ion-button expand="block" color="danger" (click)="cerrarSesion()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Cerrar Sesión
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<!-- Footer Navegación Conserje -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/visitas']">
+            <ion-icon slot="icon-only" name="people-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/incidencias']">
+            <ion-icon slot="icon-only" name="alert-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/asistencia']">
+            <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/mi-perfil']">
+            <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

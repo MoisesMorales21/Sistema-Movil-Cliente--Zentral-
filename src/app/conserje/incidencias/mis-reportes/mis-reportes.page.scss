@@ -1,0 +1,102 @@
+/* === FONDO GENERAL === */
+ion-content {
+  --background: #f4f5f8;
+  padding: 16px;
+}
+
+.timeline {
+  position: relative;
+  margin-left: 20px;
+
+  /* Línea vertical */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: #d2d6dd;
+    border-radius: 2px;
+  }
+}
+
+/* === ITEM === */
+.timeline-item {
+  position: relative;
+  display: flex;
+  margin-bottom: 25px;
+  animation: fadeIn 0.28s ease;
+}
+
+/* === PUNTO === */
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid white;
+  position: absolute;
+  left: -2px;
+  z-index: 5;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Colores según estado */
+.timeline-dot.pendiente {
+  background: #ffb200;
+}
+
+.timeline-dot.finalizado {
+  background: #30b566;
+}
+
+.timeline-dot.proceso {
+  background: #1e90ff;
+}
+
+/* === CONTENIDO === */
+.timeline-content {
+  margin-left: 30px;
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #222;
+  }
+
+  ion-badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+}
+
+/* Fecha estilo pro */
+.fecha {
+  margin: 4px 0 10px 0;
+  font-size: 12px;
+  color: #6f6f6f;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+  }
+}

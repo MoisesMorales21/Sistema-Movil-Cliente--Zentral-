@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title class="titulo">Reservas y Visitas</ion-title>
+
+    <!-- Botón de tres puntos -->
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="container">
+    <!-- Registro de Visita -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Registro de Visita</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Nombre del Visitante</ion-label>
+          <ion-input [(ngModel)]="visitante" placeholder="Ej: Juan Pérez"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">¿Con cuántas personas viene?</ion-label>
+          <ion-input type="number" [(ngModel)]="acompanantes" placeholder="Ej: 2"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Departamento a Visitar</ion-label>
+          <ion-input [(ngModel)]="departamento" placeholder="Ej: 502B"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Fecha y Hora de Visita</ion-label>
+          <input type="datetime-local" [(ngModel)]="fechaVisita" />
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Reserva de Espacios -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Reserva de Espacios Comunes</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Espacio a Reservar</ion-label>
+          <ion-select [(ngModel)]="espacio" placeholder="Seleccionar">
+            <ion-select-option value="Cochera">Cochera</ion-select-option>
+            <ion-select-option value="Zona de Parrilla">Zona de Parrilla</ion-select-option>
+            <ion-select-option value="Salón de Usos Múltiples">Salón de Usos Múltiples</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Fecha y Hora de Visita</ion-label>
+          <input type="datetime-local" [(ngModel)]="fechaReserva" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Departamento</ion-label>
+          <ion-input [(ngModel)]="departamentoReserva" placeholder="Ej: 502B"></ion-input>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botones separados para generar QR -->
+    <ion-button expand="block" color="success" (click)="generarQR('departamento')">
+      Generar QR de Visita
+    </ion-button>
+
+    <ion-button expand="block" color="tertiary" (click)="generarQR('espacio')">
+      Generar QR de Espacio
+    </ion-button>
+
+    <!-- Contenedor QR -->
+    <div class="ion-text-center" *ngIf="mostrarQR">
+      <img [src]="qrImagen" alt="Código QR" class="qr-imagen" />
+      <p>✅ QR generado correctamente</p>
+      <ion-button expand="block" color="secondary" (click)="descargarQR()">
+        Descargar QR
+      </ion-button>
+      <ion-button expand="block" color="success" (click)="compartirWhatsApp()">
+        Compartir por WhatsApp
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Footer -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/recibo']">
+            <ion-icon slot="icon-only" name="receipt-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/mantenimiento']">
+            <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/comunicados']">
+            <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/reservas']">
+            <ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,64 @@
+.perfil-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.foto-container {
+  margin-top: 20px;
+}
+
+.foto-perfil {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 3px solid var(--ion-color-primary);
+}
+
+.info-principal {
+  margin-top: 15px;
+}
+
+.info-principal h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--ion-color-dark);
+}
+
+.rol {
+  color: var(--ion-color-medium);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.card-datos {
+  width: 95%;
+  margin-top: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+ion-item {
+  --min-height: 48px;
+}
+
+ion-icon {
+  font-size: 22px;
+}
+ 
+.mensaje-card {
+  margin-top: 20px;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.mensaje-texto {
+  font-size: 15px;
+  color: #333;
+  margin-top: 10px;
+}

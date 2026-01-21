@@ -1,0 +1,155 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Visitas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="cargarDatos($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Opciones -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Opciones de Registro</ion-card-title>
+      <ion-card-subtitle>Seleccione el método de registro</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12">
+            <ion-button expand="block" color="primary" (click)="registrarManual()">
+              <ion-icon slot="start" name="create-outline"></ion-icon>
+              Registrar Entrada / Salida
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="12">
+            <ion-button expand="block" color="secondary" (click)="escanearQR()">
+              <ion-icon slot="start" name="qr-code-outline"></ion-icon>
+              Escanear QR de Visita
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Check-out -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Check-out de visita</ion-card-title>
+      <ion-card-subtitle>Seleccione la visita que está dentro</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Visita</ion-label>
+        <ion-select placeholder="Seleccione una visita" [(ngModel)]="visitaSeleccionada">
+          <ion-select-option *ngFor="let v of visitasActivas" [value]="v">
+            {{ v.nombre }} - DNI: {{ v.dni }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button expand="block" color="success" (click)="registrarSalida()">
+        <ion-icon slot="start" name="exit-outline"></ion-icon>Registrar salida
+      </ion-button>
+
+      <ion-text color="medium">
+        <p class="ion-text-center">Solo aparecen visitas sin hora de salida</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Historial -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Historial de visitas</ion-card-title>
+      <ion-card-subtitle>Registros recientes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-item>
+      <ion-input placeholder="Buscar por nombre o DNI" [(ngModel)]="filtro"></ion-input>
+      <ion-badge color="primary">{{ getFiltrados().length }}</ion-badge>
+    </ion-item>
+
+    <ng-container *ngIf="historial.length > 0; else vacio">
+      <ion-grid>
+        <ion-row class="header">
+          <ion-col><b>Nombre</b></ion-col>
+          <ion-col><b>Depto</b></ion-col>
+          <ion-col><b>Carro</b></ion-col>
+          <ion-col><b>Tipo</b></ion-col>
+          <ion-col><b>Entrada</b></ion-col>
+          <ion-col><b>Salida</b></ion-col>
+          <ion-col><b>Estado</b></ion-col>
+        </ion-row>
+
+        <ion-row *ngFor="let v of getFiltrados()">
+          <ion-col>{{ v.nombre }}</ion-col>
+          <ion-col>{{ v.departamento || '-' }}</ion-col>
+          <ion-col>{{ v.carro }}</ion-col>
+          <ion-col>
+            <ion-badge [color]="v.origen === 'QR Reserva' ? 'tertiary' : v.origen === 'QR Visitante' ? 'success' : 'warning'">
+              {{ v.origen }}
+            </ion-badge>
+          </ion-col>
+          <ion-col>{{ v.horaEntrada | date:'shortTime' }}</ion-col>
+          <ion-col>{{ v.horaSalida ? (v.horaSalida | date:'shortTime') : '-' }}</ion-col>
+          <ion-col>
+            <ion-badge [color]="v.estado === 'Finalizado' ? 'success' : 'danger'">
+              {{ v.estado }}
+            </ion-badge>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ng-container>
+
+    <ng-template #vacio>
+      <ion-text color="medium">
+        <p class="ion-text-center" style="padding:12px;">No hay registros aún</p>
+      </ion-text>
+    </ng-template>
+  </ion-card>
+</ion-content>
+
+<!-- Footer Navegación Conserje -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/visitas']">
+            <ion-icon slot="icon-only" name="people-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/incidencias']">
+            <ion-icon slot="icon-only" name="alert-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/asistencia']">
+            <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/mi-perfil']">
+            <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid> 
+  </ion-toolbar>
+</ion-footer>

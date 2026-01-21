@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cerrarPagina()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mis Incidencias Reportadas</ion-title>
+  </ion-toolbar>
+
+  <!-- 🔹 Filtro por estado -->
+  <ion-toolbar>
+    <ion-segment name="estado" [(ngModel)]="estadoSeleccionado" (ionChange)="onFiltroChange($event)">
+      <ion-segment-button value="todos">
+        <ion-label>Todos ({{ contarPorEstado('todos') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendiente">
+        <ion-label>Pendientes ({{ contarPorEstado('pendiente') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="finalizado">
+        <ion-label>Finalizados ({{ contarPorEstado('finalizado') }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="cargando" class="ion-text-center">
+    <ion-text color="medium">Cargando tus mantenimientos...</ion-text>
+  </div>
+
+  <div *ngIf="!cargando && incidenciaFiltrados.length === 0" class="ion-text-center">
+    <ion-text color="medium">No se encontraron solicitudes para este estado.</ion-text>
+  </div>
+
+  <!-- Lista de incidencias filtradas -->
+  <div class="timeline">
+
+    <div class="timeline-item" *ngFor="let m of incidenciaFiltrados">
+      <div class="timeline-dot" [ngClass]="m.estado"></div>
+
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <h3>{{ m.tipo }} - {{ m.subtipo }}</h3>
+          <ion-badge [color]="getColorPorEstado(m.estado)">
+            {{ m.estado | titlecase }}
+          </ion-badge>
+        </div>
+
+        <p class="fecha">{{ m.fecha | date:'short' }}</p>
+
+        <p><strong>Prioridad:</strong> {{ m.prioridad }}</p>
+        <p><strong>Descripción:</strong> {{ m.descripcion }}</p>
+      </div>
+    </div>
+
+  </div>
+
+
+</ion-content>

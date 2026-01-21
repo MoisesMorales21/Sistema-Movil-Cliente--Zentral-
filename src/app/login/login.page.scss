@@ -1,0 +1,61 @@
+/* Fondo elegante (degradado o imagen) */
+.login-background {
+  /*--background: linear-gradient(135deg, #1e3c72, #2a5298); */
+
+  /* Si prefieres imagen:*/
+  --background: url('/assets/icon/bienvenidos.jpg') no-repeat center center / cover;
+  
+}
+
+/* Logo centrado arriba */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+  margin-bottom: 20px;
+}
+
+#logo {
+  width: 120px;
+  height: auto;
+  border-radius: 50%; /* redondeado */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del título y párrafo */
+#container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+#container h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff; /* Contraste sobre el fondo */
+  margin-bottom: 15px;
+}
+
+#container p {
+  font-size: 16px;
+  color: #ddd;
+}
+
+/* Botón en la parte inferior */
+#button-container {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  right: 0;
+  padding: 0 40px;
+}
+
+ion-button {
+  max-width: 250px;
+  margin: auto;
+  font-weight: bold;
+  font-size: 18px;
+}

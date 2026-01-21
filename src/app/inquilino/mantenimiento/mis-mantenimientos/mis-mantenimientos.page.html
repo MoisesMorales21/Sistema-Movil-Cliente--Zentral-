@@ -1,0 +1,52 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="cerrarPagina()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mis Mantenimientos</ion-title>
+  </ion-toolbar>
+
+  <!-- 🔹 Filtro por estado -->
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="estadoSeleccionado" (ionChange)="onFiltroChange($event)">
+      <ion-segment-button value="todos">
+        <ion-label>Todos ({{ contarPorEstado('todos') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendiente">
+        <ion-label>Pendientes ({{ contarPorEstado('pendiente') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="finalizado">
+        <ion-label>Finalizados ({{ contarPorEstado('finalizado') }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="cargando" class="ion-text-center">
+    <ion-text color="medium">Cargando tus mantenimientos...</ion-text>
+  </div>
+
+  <div *ngIf="!cargando && mantenimientosFiltrados.length === 0" class="ion-text-center">
+    <ion-text color="medium">No se encontraron solicitudes para este estado.</ion-text>
+  </div>
+
+  <ion-card *ngFor="let m of mantenimientosFiltrados">
+    <ion-card-header>
+      <ion-card-title>{{ m.tipo }} - {{ m.subtipo }}</ion-card-title>
+      <ion-badge [color]="getColorPorEstado(m.estado)">{{ m.estado }}</ion-badge>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Fecha:</strong> {{ m.fecha | date:'short' }}</p>
+      <p><strong>Observación:</strong> {{ m.observacion }}</p>
+
+      <div *ngIf="m.imagenes && m.imagenes.length > 0" class="imagenes">
+        <img *ngFor="let img of m.imagenes" [src]="img" />
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

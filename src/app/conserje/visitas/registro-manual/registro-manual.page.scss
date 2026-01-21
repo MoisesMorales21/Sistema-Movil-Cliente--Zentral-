@@ -1,0 +1,94 @@
+.registro-container {
+  max-width: 420px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2b3a67;
+    font-weight: 600;
+  }
+
+  .registro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+        color: #444;
+      }
+
+      input, select {
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+
+        &:focus {
+          border-color: #4a73f3;
+          box-shadow: 0 0 6px rgba(74, 115, 243, 0.3);
+        }
+      }
+
+      .error {
+        font-size: 0.75rem;
+        color: red;
+        margin-top: 0.2rem;
+      }
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+
+      .btn {
+        flex: 1;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+
+        &:active { transform: scale(0.97); }
+
+        &.limpiar {
+          background: #f3f4f6;
+          color: #333;
+          margin-right: 0.5rem;
+
+          &:hover { background: #e0e0e0; }
+        }
+
+        &.registrar {
+          background: #4a73f3;
+          color: #fff;
+          margin-left: 0.5rem;
+
+          &:hover { background: #345ad0; }
+        }
+      }
+    }
+  }
+}
+ion-button {
+  color: #d63031; /* rojo elegante */
+  font-size: 20px;
+}
+

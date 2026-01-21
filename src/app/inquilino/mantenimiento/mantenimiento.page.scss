@@ -1,0 +1,193 @@
+.titulo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2a4bff;
+  margin: 20px 0 5px 20px;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: #666;
+  margin: 8px 16px;
+}
+
+/* Tarjetas */
+.card {
+  background: #f2f6ff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 16px 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-text {
+  flex: 1;
+}
+
+.card-text p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.card-icon {
+  background: #2a4bff;
+  color: #fff;
+  font-size: 30px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+ion-button {
+  font-size: 18px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+}
+
+/* ✅ Modal centrado */
+
+
+
+
+/* Footer */
+.custom-footer {
+  --background: transparent;
+  background: linear-gradient(90deg, #1a46ff, #6a8dff);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 0;
+}
+
+.footer-buttons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-buttons ion-button {
+  --color: #fff;
+  font-size: 22px;
+}
+
+
+/* === MODAL DE MENSAJE === */
+.modal-mensaje {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 25, 40, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-in-out;
+
+  .modal-contenido {
+    background: #ffffff;
+    width: 90%;
+    max-width: 340px;
+    border-radius: 16px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    animation: scaleIn 0.25s ease-in-out;
+
+    ion-icon {
+      font-size: 64px;
+      margin-bottom: 10px;
+
+      &.success {
+        color: #16a34a;
+        /* Verde */
+      }
+
+      &.error {
+        color: #dc2626;
+        /* Rojo */
+      }
+
+      &.warning {
+        color: #f59e0b;
+        /* Amarillo */
+      }
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      white-space: pre-line;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      ion-icon {
+        font-size: 20px;
+        margin-right: 6px;
+      }
+    }
+
+    ion-button {
+      --background: #2563eb;
+      --background-hover: #1e40af;
+      --border-radius: 10px;
+      --padding-start: 18px;
+      --padding-end: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*=== LINK ESTILOS === */
+.texto-centrado {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+}
+.link-text {
+  color: #3880ff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+

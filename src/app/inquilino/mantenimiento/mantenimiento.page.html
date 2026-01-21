@@ -1,0 +1,181 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title class="titulo">Mantenimientos</ion-title>
+
+  <!-- Botón de tres puntos -->
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <p class="subtitulo">Solicita tu mantenimiento de servicios</p>
+
+  <!-- Ejemplo de tarjeta -->
+  <div class="card">
+    <div class="card-text">
+      <p>Solicitar mantenimiento de la Luz</p>
+      <ion-button fill="solid" (click)="openModal('Luz')" color="primary">
+        Solicitar ahora
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="card-icon">
+      <ion-icon name="bulb-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-text">
+      <p>Solicitar mantenimiento de la Agua</p>
+      <ion-button fill="solid" (click)="openModal('agua')" color="primary">
+        Solicitar ahora
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="card-icon">
+      <ion-icon name="water-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-text">
+      <p>Solicitar mantenimiento de la Ascensores</p>
+      <ion-button fill="solid" (click)="openModal('ascensor')" color="primary">
+        Solicitar ahora
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="card-icon">
+      <ion-icon name="document-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-text">
+      <p>Solicitar mantenimiento de la Gas</p>
+      <ion-button fill="solid" (click)="openModal('gas')" color="primary">
+        Solicitar ahora
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="card-icon">
+      <ion-icon name="git-network-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-text">
+      <p>Solicitar mantenimiento de la Alarmas</p>
+      <ion-button fill="solid" (click)="openModal('alarma')" color="primary">
+        Solicitar ahora
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="card-icon">
+      <ion-icon name="alarm-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="texto-centrado">
+    ¿Quieres ver tus solicitudes?
+    <span (click)="verSolicitud()" class="link-text">Ver solicitud</span>
+  </div>
+
+
+</ion-content>
+
+<!-- Modal -->
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary" >
+        <ion-title >Generar Solicitud</ion-title>
+        <ion-buttons slot="end" >
+          <ion-button (click)="closeModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <!-- Mostrar tipo fijo si fue definido -->
+      <ion-item *ngIf="tipoSeleccionado">
+        <ion-label>Tipo de mantenimiento:</ion-label>
+        <ion-text>{{ tipoSeleccionado }}</ion-text>
+      </ion-item>
+
+      <!-- Subtipos dinámicos -->
+      <ion-item *ngIf="subtiposDisponibles.length > 0">
+        <ion-label>Subtipo:</ion-label>
+        <ion-select [(ngModel)]="subtipoSeleccionado" placeholder="Seleccione un subtipo">
+          <ion-select-option *ngFor="let sub of subtiposDisponibles" [value]="sub">{{ sub }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Adjuntar fotos -->
+      <ion-item>
+        <ion-label>Agregar fotos:</ion-label>
+        <input type="file" (change)="onFileSelected($event)" />
+      </ion-item>
+
+      <!-- Observación -->
+      <ion-item>
+        <ion-label position="stacked">Observación:</ion-label>
+        <ion-textarea [(ngModel)]="observacion" placeholder="Escriba aquí ..."></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="generarSolicitud()">
+        Generar Solicitud
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- ✅ Modal centrado tipo alerta -->
+<div *ngIf="modalMensaje.visible" class="modal-mensaje">
+  <div class="modal-contenido">
+    <ion-icon [name]="modalMensaje.icono" [class]="modalMensaje.tipo"></ion-icon>
+    <h2>{{ modalMensaje.titulo }}</h2>
+    <p>{{ modalMensaje.mensaje }}</p>
+    <ion-button expand="block" (click)="cerrarMensaje()">ACEPTAR</ion-button>
+  </div>
+</div>
+
+
+<!-- Footer -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/recibo']">
+            <ion-icon slot="icon-only" name="receipt-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/mantenimiento']">
+            <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/comunicados']">
+            <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/reservas']">
+            <ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

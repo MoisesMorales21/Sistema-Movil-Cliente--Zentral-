@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inquilino/resibo" text="" icon="arrow-back-outline" mode="md">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Mi Perfil</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding perfil-content">
+
+  <ion-spinner *ngIf="cargando" name="crescent" color="primary"></ion-spinner>
+
+  <div *ngIf="!cargando && inquilino">
+
+    <!-- FOTO DE PERFIL -->
+    <div class="foto-container">
+      <img [src]="inquilino.fotoPerfil || '/assets/icon/asistencia.png'" alt="Foto de perfil" class="foto-perfil" />
+    </div>
+
+    <!-- NOMBRE Y ROL -->
+    <div class="info-principal">
+      <h2>{{ inquilino.nombres }}</h2>
+      <p class="rol">{{ inquilino.rol | titlecase }}</p>
+    </div>
+
+    <!-- DATOS -->
+    <ion-card class="card-datos">
+      <ion-card-header>
+        <ion-card-title>Información Personal</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Nombre</h3>
+              <p>{{ inquilino.nombres }}</p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Correo</h3>
+              <p>{{ inquilino.email }}</p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="card-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>DNI</h3>
+              <p>{{ inquilino.dni }}</p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Edad</h3>
+              <p>{{ inquilino.edad }} años</p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="home-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>N° Departamento</h3>
+              <p>{{ inquilino.numeroDepartamento }}</p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item *ngIf="inquilino.fechaRegistro">
+            <ion-icon name="time-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Fecha de Registro</h3>
+              <p>{{ inquilino.fechaRegistro | date: 'medium' }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light" class="mensaje-card">
+      <ion-card-header>
+        <ion-card-title>Mensaje del Administrador</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>
+          Estimado {{ inquilino.nombres }},
+          nuestro compromiso es ofrecerte un entorno seguro, moderno y tranquilo.
+          Si necesitas ayuda o detectas una incidencia, no dudes en reportarla desde la aplicación ZENTRAL.
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

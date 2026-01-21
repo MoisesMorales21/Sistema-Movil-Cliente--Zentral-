@@ -1,0 +1,160 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title class="titulo">Recibos y Pagos</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<!-- CONTENIDO PRINCIPAL -->
+<ion-content class="ion-padding">
+
+  <p class="subtitulo">Consulta tus recibos y pagos de mantenimiento</p>
+
+  <ion-searchbar placeholder="Buscar por descripción o monto" [(ngModel)]="textoBusqueda" (ionInput)="onBuscar($event)">
+  </ion-searchbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filtroEstado" (ionChange)="onFiltroChange($event)">
+      <ion-segment-button value="todos">
+        <ion-label>Todos ({{ contarPorEstado('todos') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendiente">
+        <ion-label>Pendientes ({{ contarPorEstado('pendiente') }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pagado">
+        <ion-label>Pagados ({{ contarPorEstado('pagado') }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+  <!-- TARJETAS -->
+  <ion-card *ngFor="let solicitud of solicitudesFiltradas">
+    <ion-card-header>
+      <ion-card-title>{{ solicitud.tipo }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Descripción:</strong> {{ solicitud.descripcion }}</p>
+      <p><strong>Monto:</strong> S/ {{ solicitud.monto }}</p>
+
+      <p><strong>Fecha límite:</strong>
+        {{ solicitud.fechaLimite | date : 'shortDate' }}
+      </p>
+
+      <p>
+        <strong>Estado:</strong>
+        <ion-badge [color]="solicitud.estado?.toLowerCase() === 'pagado' ? 'success' : 'warning'">
+          {{ solicitud.estado }}
+        </ion-badge>
+      </p>
+
+      <!-- ARCHIVO -->
+      <div *ngIf="solicitud.archivoURL">
+        <p><strong>Archivo adjunto:</strong></p>
+
+        <img *ngIf="solicitud.archivoURL.includes('image')" [src]="solicitud.archivoURL"
+          style="width: 100%; border-radius: 10px; margin-bottom: 10px;">
+
+        <ion-button color="medium" fill="outline" size="small" (click)="verArchivo(solicitud.archivoURL)">
+          Ver archivo
+        </ion-button>
+      </div>
+
+      <ion-button *ngIf="solicitud.estado?.toLowerCase() !== 'pagado'" color="success" expand="block"
+        (click)="abrirModal(solicitud)">
+        Marcar como Pagado
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SIN RESULTADOS -->
+  <ion-text *ngIf="!solicitudesFiltradas.length">
+    <p class="ion-text-center">No se encontraron resultados.</p>
+  </ion-text>
+
+  <!-- MODAL -->
+  <div *ngIf="modalVisible" class="modal-overlay">
+    <div class="modal-container">
+
+      <!-- FORMULARIO -->
+      <ng-container *ngIf="modalStep === 'form'">
+
+        <h2>Confirmar pago</h2>
+
+        <p><strong>Tipo:</strong> {{ solicitudSeleccionada?.tipo }}</p>
+        <p><strong>Monto:</strong> S/ {{ solicitudSeleccionada?.monto }}</p>
+        <p><strong>Descripción:</strong> {{ solicitudSeleccionada?.descripcion }}</p>
+
+        <ion-item>
+          <ion-label position="stacked">Observación</ion-label>
+          <ion-textarea name="observacionPago" [(ngModel)]="observacionPago"></ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Adjuntar archivo</ion-label>
+          <input type="file" accept="image/*" (change)="onArchivoSeleccionado($event)" />
+        </ion-item>
+
+        <ion-button expand="block" color="success" (click)="confirmarPago()">
+          Confirmar Pago
+        </ion-button>
+
+        <ion-button expand="block" color="medium" fill="outline" (click)="cerrarModal()">
+          Cancelar
+        </ion-button>
+      </ng-container>
+
+      <!-- ÉXITO -->
+      <ng-container *ngIf="modalStep === 'success'">
+        <h2>✅ Pago realizado</h2>
+        <p>La solicitud ha sido marcada como pagada con éxito.</p>
+
+        <ion-button expand="block" color="primary" (click)="cerrarModal()">
+          Aceptar
+        </ion-button>
+      </ng-container>
+
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- FOOTER FIJO -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/recibo']">
+            <ion-icon slot="icon-only" name="receipt-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/mantenimiento']">
+            <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/comunicados']">
+            <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/reservas']">
+            <ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,142 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title class="titulo">Comunicados</ion-title>
+
+    <!-- Botón de tres puntos -->
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons> 
+  </ion-toolbar>
+</ion-header>
+ 
+<!-- 🔔 Banner tipo WhatsApp -->
+<div *ngIf="banner.visible" class="whatsapp-banner animate__animated animate__fadeInDown">
+
+  <ion-icon name="notifications-outline"></ion-icon>
+
+  <div class="banner-text">
+    <strong>{{ banner.titulo }}</strong>
+    <p>{{ banner.mensaje }}</p>
+  </div>
+</div>
+
+<ion-content class="ion-padding">
+  <!-- ======== SECCIÓN DE COMUNICADOS ======== -->
+  <h2>📢 Comunicados</h2>
+
+  <ion-card *ngIf="comunicadosFiltrados.length > 0; else noComunicados">
+    <ion-card-content>
+      <ion-list>
+        <ion-item button detail="true" *ngFor="let c of comunicadosFiltrados" (click)="abrirModal(c, 'comunicado')">
+          <ion-icon slot="start" name="notifications-outline" color="primary"></ion-icon>
+          <ion-label>
+            <h3>{{ c.titulo }}</h3>
+            <p>{{ c.fecha?.toDate ? (c.fecha.toDate() | date:'medium') : (c.fecha | date:'medium') }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-template #noComunicados>
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="notifications-outline" size="large" color="medium"></ion-icon>
+        <p>No hay comunicados disponibles para tu rol.</p>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
+
+  <hr class="divider">
+
+  <!-- ======== SECCIÓN DE INCIDENCIAS ======== -->
+  <h2>🚨 Reportes de Incidencias</h2>
+
+  <ion-card *ngIf="(incidenciasFiltradas$ | async) as incidencias; else noIncidencias">
+    <ion-card-content>
+      <ion-list>
+        <ion-item button detail="true" *ngFor="let inc of incidencias" (click)="abrirModal(inc, 'incidencia')">
+          <ion-icon slot="start" name="alert-circle-outline" color="danger"></ion-icon>
+          <ion-label>
+            <h3>{{ inc.tipo | titlecase }} - {{ inc.subtipo }}</h3>
+            <p>{{ inc.descripcion }}</p>
+            <small>📅 {{ inc.fecha | date:'medium' }}</small>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-template #noIncidencias>
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="alert-circle-outline" size="large" color="medium"></ion-icon>
+        <p>No hay incidencias registradas.</p>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
+
+  <!-- ======== MODAL DE DETALLE ======== -->
+  <ion-modal [isOpen]="mostrarModal" (didDismiss)="cerrarModal()" class="modal-detalle">
+    <ng-template>
+      <div class="modal-container">
+        <ion-icon [name]="tipoSeleccionado === 'comunicado' ? 'checkmark-circle-outline' : 'alert-circle-outline'"
+          [color]="tipoSeleccionado === 'comunicado' ? 'success' : 'danger'" class="success-icon"></ion-icon>
+
+        <h2 *ngIf="tipoSeleccionado === 'comunicado'">{{ seleccionado?.titulo }}</h2>
+        <h2 *ngIf="tipoSeleccionado === 'incidencia'">{{ seleccionado?.tipo | titlecase }}</h2>
+
+        <p>{{ seleccionado?.mensaje ?? seleccionado?.descripcion ?? 'Sin descripción' }}</p>
+
+
+        <small>
+          📅 {{
+          seleccionado?.fecha?.toDate
+          ? (seleccionado.fecha.toDate() | date:'medium')
+          : (seleccionado?.fecha | date:'medium')
+          }}
+        </small>
+
+        <ion-button expand="block" color="primary" (click)="cerrarModal()">Cerrar</ion-button>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+
+</ion-content>
+
+
+<!-- Footer -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/recibo']">
+            <ion-icon slot="icon-only" name="receipt-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/mantenimiento']">
+            <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/comunicados']">
+            <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/inquilino/reservas']">
+            <ion-icon slot="icon-only" name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

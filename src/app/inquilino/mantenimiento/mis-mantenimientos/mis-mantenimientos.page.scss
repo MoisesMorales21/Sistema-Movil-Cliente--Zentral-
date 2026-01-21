@@ -1,0 +1,26 @@
+ion-card {
+  margin-bottom: 12px;
+}
+
+ion-badge {
+  float: right;
+  text-transform: capitalize;
+}
+
+.imagenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+
+  img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+ion-segment {
+  margin: 8px;
+}

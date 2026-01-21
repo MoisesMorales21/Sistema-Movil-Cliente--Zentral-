@@ -1,0 +1,36 @@
+ion-card {
+  margin: 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+ion-card-title {
+  font-weight: bold;
+  color: #1a237e;
+}
+
+
+ion-button {
+  font-size: 18px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+}
+/* Footer */
+.custom-footer {
+  --background: transparent;
+  background: linear-gradient(90deg, #1a46ff, #6a8dff);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 0;
+} 
+
+.footer-buttons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-buttons ion-button {
+  --color: #fff;
+  font-size: 22px;
+}

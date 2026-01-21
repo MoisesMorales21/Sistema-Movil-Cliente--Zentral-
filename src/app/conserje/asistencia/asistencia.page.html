@@ -1,0 +1,152 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Control de Asistencia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Estado actual -->
+  <ion-card color="light">
+    <ion-card-content class="ion-text-center">
+      <h2>Estado actual: <b>{{ estadoActual || 'Sin registrar' }}</b></h2>
+      <p *ngIf="ultimaAccion">Última acción: {{ ultimaAccion.tipo }} - {{ ultimaAccion.hora | date:'shortTime' }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Registro de Actividades</ion-card-title>
+      <img src="/assets/icon/asistencia.png" alt="Logo" class="logo" />
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid>
+
+        <!-- Entrada -->
+        <ion-row>
+          <ion-col size="6">
+            <ion-button expand="block" color="success" (click)="abrirModal('entrada')">
+              Iniciar Turno
+            </ion-button>
+          </ion-col>
+
+          <!-- Salida -->
+          <ion-col size="6">
+            <ion-button expand="block" color="danger" (click)="abrirModal('salida')">
+              Terminar Turno
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+        <!-- Descanso / Almuerzo -->
+        <ion-row>
+          <ion-col size="6">
+            <ion-button expand="block" color="warning" (click)="abrirModal('descanso')">
+              Marcar Descanso
+            </ion-button>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-button expand="block" color="tertiary" (click)="abrirModal('almuerzo')">
+              Marcar Almuerzo
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+        <!-- Pausa Personal -->
+        <ion-row>
+          <ion-col>
+            <ion-button expand="block" color="medium" (click)="abrirModal('pausa')">
+              Pausa Personal
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+
+<!-- Modal -->
+<ion-modal [isOpen]="isModalOpen">
+  <ng-template>
+
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>
+          {{ formData.tipo | titlecase }}
+        </ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarModal()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+
+      <ion-item>
+        <ion-label position="stacked">Hora actual</ion-label>
+        <ion-input [value]="formData.inicio | date:'short'" readonly></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Ubicación</ion-label>
+        <ion-textarea [value]="ubicacion" readonly></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Observaciones</ion-label>
+        <ion-textarea [(ngModel)]="formData.observacion" placeholder="Ejemplo: Salí al baño..."></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Evidencia (opcional)</ion-label>
+        <input type="file" accept="image/*" (change)="capturarEvidencia($event)" />
+      </ion-item>
+
+      <ion-button expand="block" color="success" (click)="guardar()">
+        Guardar Registro
+      </ion-button>
+
+    </ion-content>
+
+  </ng-template>
+</ion-modal>
+
+
+<!-- Footer Navegación Conserje -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/visitas']">
+            <ion-icon slot="icon-only" name="people-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/incidencias']">
+            <ion-icon slot="icon-only" name="alert-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/asistencia']">
+            <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" [routerLink]="['/conserje/mi-perfil']">
+            <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

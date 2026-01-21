@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Registro manual</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="registro-container">
+    <h2>Registro de Ingreso</h2>
+    <form [formGroup]="registroForm" (ngSubmit)="registrarEntrada()" class="registro-form">
+
+      <div class="input-group">
+        <label>Nombre completo</label>
+        <input type="text" formControlName="nombre" placeholder="Ingrese nombre completo">
+      </div>
+
+      <div class="input-group">
+        <label>DNI / Documento</label>
+        <input type="text" formControlName="dni" placeholder="Ingrese 8 dígitos">
+        <small *ngIf="registroForm.get('dni')?.hasError('required') && registroForm.get('dni')?.touched" class="error">
+          El DNI es obligatorio.
+        </small>
+        <small *ngIf="registroForm.get('dni')?.hasError('pattern') && registroForm.get('dni')?.touched" class="error">
+          El DNI debe tener exactamente 8 dígitos.
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Departamento</label>
+        <input type="text" formControlName="departamento" placeholder="Ej. A-302, Torre 2">
+      </div>
+
+      <div class="input-group">
+        <ion-checkbox slot="start" formControlName="tieneVehiculo">Tiene vehículo</ion-checkbox>
+      </div>
+
+      <div class="input-group" *ngIf="registroForm.get('tieneVehiculo')?.value">
+        <label>Vehículo / Placa</label>
+        <input type="text" formControlName="vehiculo" placeholder="Ej. ABC-123">
+        <small *ngIf="registroForm.get('vehiculo')?.hasError('required') && registroForm.get('vehiculo')?.touched"
+          class="error">
+          La placa es obligatoria.
+        </small>
+        <small *ngIf="registroForm.get('vehiculo')?.hasError('pattern') && registroForm.get('vehiculo')?.touched"
+          class="error">
+          La placa debe tener formato ABC-123 o ABC123.
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Motivo</label>
+        <select formControlName="motivo">
+          <option value="">Seleccione...</option>
+          <option value="Visita">Visita</option>
+          <option value="Proveedor">Proveedor</option>
+          <option value="Delivery">Delivery</option>
+        </select>
+      </div>
+
+      <div class="input-group" *ngIf="registroForm.get('motivo')?.value === 'Visita'">
+        <label>Nombre del visitante</label>
+        <input type="text" formControlName="nombreVisitante" placeholder="Nombre del visitante">
+      </div>
+
+      <div class="input-group">
+        <label>Fecha</label>
+        <input type="date" formControlName="fecha">
+      </div>
+
+      <div class="input-group">
+        <label>Hora</label>
+        <input type="time" formControlName="hora">
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn limpiar" (click)="limpiarFormulario()">Limpiar</button>
+        <button type="submit" class="btn registrar">Registrar entrada</button>
+      </div>
+    </form>
+  </div>
+</ion-content>

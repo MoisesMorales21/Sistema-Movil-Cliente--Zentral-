@@ -1,0 +1,30 @@
+ ion-card {
+     border-radius: 16px;
+     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+ }
+
+ ion-card-header {
+     background-color: #f8f9fa;
+     border-bottom: 1px solid #e0e0e0;
+     border-top-left-radius: 16px;
+     border-top-right-radius: 16px;
+ }
+
+ ion-card-title {
+     font-size: 1.5rem;
+     font-weight: bold;
+     color: #333;
+ }
+
+ ion-card-content {
+     font-size: 1rem;
+     color: #555;
+ }
+
+ ion-button {
+     --background: #3880ff;
+     --color: #fff;
+     border-radius: 8px;
+     font-weight: bold;
+     box-shadow: 0 4px 6px rgba(56, 128, 255, 0.3);
+ }
